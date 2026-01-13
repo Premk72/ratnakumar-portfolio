@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ratna Kumar — DevOps Engineer (7 yrs)</title>
+  <meta name="description" content="Portfolio of Ratna Kumar — DevOps Engineer with 7 years of experience in CI/CD, Cloud, Automation, and Observability." />
+  <style>
+    :root{
+      --bg1: #0f1724;
+      --bg2: #071233;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+      --accent1: #7c3aed; /* purple */
+      --accent2: #06b6d4; /* cyan */
+      --muted: rgba(255,255,255,0.7);
+      --glass-border: rgba(255,255,255,0.06);
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 8px 30px rgba(2,6,23,0.6);
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.08), transparent 8%),
+                  linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      gap:24px;
+      overflow-y:auto;
+      transition:background 0.3s ease;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* mobile adjustments */
+    @media (max-width:980px){
+      body{padding:20px}
+      .wrap{grid-template-columns:1fr; gap:18px}
+    }
+
+    /* Sidebar card */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow: var(--shadow);
+      border:1px solid var(--glass-border);
+      position:sticky;
+      top:24px;
+      height:fit-content;
+      min-height:420px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      overflow:hidden;
+    }
+
+    .avatar{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .avatar .photo{
+      width:88px;
+      height:88px;
+      border-radius:18px;
+      flex-shrink:0;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:white;
+      font-size:28px;
+      box-shadow: 0 6px 18px rgba(7,10,25,0.6);
+    }
+
+    .info h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing: -0.2px;
+    }
+    .muted{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .tags{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .tag{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color: #dbeafe;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .sidebar-section{
+      margin-top:4px;
+      padding-top:8px;
+      border-top:1px dashed rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .contact-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .copy-btn{
+      margin-left:auto;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      padding:6px 10px;
+      border-radius:10px;
+      color:var(--muted);
+      cursor:pointer;
+      transition: all .18s ease;
+      font-size:13px;
+    }
+    .copy-btn:hover{transform:translateY(-2px); box-shadow:0 6px 20px rgba(7,10,25,0.6)}
+
+    .download-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top:8px;
+      padding:10px 14px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      border-radius:12px;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      border:none;
+      box-shadow: 0 12px 30px rgba(124,58,237,0.14);
+    }
+
+    .socials{
+      display:flex;
+      gap:10px;
+      margin-top:6px;
+    }
+    .socials a{
+      background:rgba(255,255,255,0.02);
+      padding:8px;
+      border-radius:10px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      text-decoration:none;
+      transition:all .18s;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .socials a:hover{transform:translateY(-4px); color:white}
+
+    /* Main content */
+    .main{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--glass-border);
+      overflow:hidden;
+    }
+
+    .hero{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .hero-left{
+      max-width:70%;
+    }
+    .role{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:10px;
+    }
+    .headline{
+      font-size:28px;
+      margin:0 0 10px 0;
+      line-height:1.05;
+    }
+    .lead{
+      color:var(--muted);
+      margin:0;
+      font-size:15px;
+      max-width:65ch;
+    }
+
+    .cta-group{
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+      align-items:center;
+    }
+    .primary{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;
+      border:none;
+      padding:12px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 12px 30px rgba(6,182,212,0.08);
+      transition:transform .18s ease;
+    }
+    .primary:hover{transform:translateY(-4px)}
+    .ghost{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+    }
+
+    /* stats */
+    .stats{
+      margin-left:auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:10px 12px;
+      border-radius:12px;
+      text-align:center;
+      min-width:88px;
+      border:1px solid rgba(255,255,255,0.02)
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:12px}
+
+    /* skills */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:6px;
+    }
+    @media (max-width:720px){ .skills-grid{grid-template-columns:1fr} .hero-left{max-width:100%} .stats{display:none} }
+
+    .skill{
+      padding:12px;
+      border-radius:12px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border:1px solid rgba(255,255,255,0.02);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .skill h4{margin:0; font-size:14px}
+    .bar-wrap{height:10px;background:rgba(255,255,255,0.03);border-radius:8px;overflow:hidden}
+    .bar{height:100%; border-radius:8px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); width:0%; transition:width 1s cubic-bezier(.2,.9,.2,1)}
+    .skill .muted{font-size:12px}
+
+    /* timeline */
+    .timeline{
+      display:flex;
+      gap:14px;
+      overflow-x:auto;
+      padding-bottom:8px;
+      margin-top:8px;
+    }
+    .timeline-item{
+      min-width:220px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+[O      border-radius:12px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      flex-shrink:0;
+    }
+    .timeline-item h5{margin:0 0 6px 0}
+    .years{
+      display:inline-block;
+      background:rgba(255,255,255,0.03);
+      padding:6px 8px;
+      border-radius:8px;
+      font-weight:700;
+    }
+
+    /* Projects */
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width:1020px){ .projects-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){ .projects-grid{grid-template-columns:1fr} }
+
+    .project{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s;
+    }
+    .project:hover{transform:translateY(-8px); box-shadow: 0 20px 40px rgba(2,6,23,0.6)}
+    .project .meta{display:flex; justify-content:space-between; align-items:center}
+    .pill{background:rgba(255,255,255,0.02); padding:6px 8px; border-radius:8px; font-size:12px}
+
+    /* modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:60;
+      background:linear-gradient(180deg, rgba(2,6,23,0.55), rgba(2,6,23,0.75));
+      padding:24px;
+    }
+    .modal.show{display:flex}
+    .modal-card{
+      max-width:900px;
+      width:100%;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:20px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 40px 80px rgba(2,6,23,0.8);
+    }
+    .modal-close{
+      margin-left:auto;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      padding:8px 10px;
+      color:var(--muted);
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    /* footer */
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      padding:10px 0;
+      margin-top:6px;
+    }
+
+    /* small helpers */
+    .flex{display:flex}
+    .center{align-items:center; justify-content:center}
+    .space{justify-content:space-between}
+    .muted-2{color:rgba(255,255,255,0.5)}
+    input, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.02);
+      color:inherit;
+      outline:none;
+      resize:vertical;
+    }
+
+    .form-row{display:flex; gap:8px}
+    @media (max-width:640px){ .form-row{flex-direction:column} }
+
+    /* subtle animated gradient shapes */
+    .blobs{
+      position:absolute;
+      width:420px;
+      height:420px;
+      filter:blur(60px);
+      opacity:0.06;
+      z-index:0;
+      pointer-events:none;
+    }
+    @media (max-width:980px){ .sidebar{position:relative; top:0} }
+
+    /* small animation for intro */
+    .reveal{opacity:0; transform:translateY(12px); transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.in{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true" style="left: -60px; top:-40px; background: radial-gradient(circle at 30% 20%, #7c3aed, transparent 10%), radial-gradient(circle at 80% 80%, #06b6d4, transparent 10%);"></div>
+
+  <div class="wrap" role="main">
+    <aside class="sidebar card" aria-label="Profile sidebar">
+      <div class="avatar">
+        <div class="photo" aria-hidden="true">RK</div>
+        <div class="info">
+          <h1>Ratna Kumar</h1>
+          <div class="muted">Senior DevOps Engineer — 7 years</div>
+          <div class="tags" style="margin-top:8px">
+            <div class="tag">CI/CD</div>
+            <div class="tag">Cloud</div>
+            <div class="tag">Kubernetes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="contact-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.9"><path d="M20 4H4v16h16V4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+          <div style="display:flex;flex-direction:column;">
+            <span style="font-weight:600">DevOps · Automation</span>
+            <span class="muted" style="margin-top:4px">Reliable infra, efficient pipelines, scalable systems</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:6px">
+          <div class="contact-row" style="gap:8px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 7a2 2 0 012-2h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="muted" id="emailText">ratna.kumar@example.com</span>
+          </div>
+          <button class="copy-btn" id="copyEmail" title="Copy email">Copy</button>
+        </div>
+
+        <div class="contact-row" style="justify-content:space-between">
+          <div style="display:flex;flex-direction:column">
+            <span class="muted">Location</span>
+            <b style="font-size:14px">Bengaluru, India</b>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end">
+            <span class="muted">Experience</span>
+            <b style="font-size:14px">7 years</b>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:6px">
+          <button class="download-btn" id="downloadResume" title="Download resume (PDF)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11l4 4 4-4" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Resume
+          </button>
+          <div style="display:flex;gap:8px">
+            <a href="#" id="githubLink" title="GitHub" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.1 2 5 5.1 5 9c0 3.9 2.6 7 6 8 0.4 0.1 0.5-0.2 0.5-0.4v-1.5c-2.4.5-3-1-3-1-0.3-0.8-0.8-1-0.8-1-0.7-0.4 0.1-0.4 0.1-0.4 0.8 0.1 1.2.8 1.2.8 0.7 1.2 1.8 0.9 2.2 0.7.1-0.5.3-0.9.6-1.1-1.9-0.2-3.9-1-3.9-4.4 0-1 0.4-1.8 1.2-2.4-0.1-0.3-0.5-1.3 0.1-2.7 0 0 1-0.3 3.4 1.2 1-.3 2.1-.5 3.2-.5s2.2.2 3.2.5c2.4-1.5 3.4-1.2 3.4-1.2 0.6 1.4 0.2 2.4 0.1 2.7 0.8 0.6 1.2 1.4 1.2 2.4 0 3.4-2 4.2-3.9 4.4 0.3 0.3 0.6 0.9 0.6 1.8v2.6c0 0.2 0.2 0.5 0.5 0.4 3.4-1 6-4.1 6-8 0-3.9-3.1-7-7-7z" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" id="linkedinLink" title="LinkedIn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h4v16H4zM6 2v2M10 8h3v2.8c.7-1.3 2.5-2.8 5-3V8c0 4 0 8 0 8h-3s0-3.2 0-5.2c0-1.7-1.3-2-2.1-1.2V16h-3z" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sidebar-section">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="muted">Availability</div>
+            <b>Open to new opportunities</b>
+          </div>
+          <div style="text-align:right">
+            <div class="muted">Hourly</div>
+            <b>₹2,000/hr</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="font-size:13px">
+        <div class="muted">Top technologies</div>
+        <div class="tags" style="margin-top:8px">
+          <div class="tag">Docker</div>
+          <div class="tag">K8s</div>
+          <div class="tag">Terraform</div>
+          <div class="tag">Jenkins</div>
+          <div class="tag">AWS</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main">
+      <section class="card hero reveal" id="heroCard" aria-labelledby="heroTitle">
+        <div class="hero-left">
+          <div class="role">Senior DevOps Engineer · Cloud Infrastructure · CI/CD</div>
+          <h2 id="heroTitle" class="headline">I build reliable, scalable infrastructure and seamless delivery pipelines.</h2>
+          <p class="lead">Hi — I'm Ratna Kumar. With 7 years in DevOps, I enable teams to ship faster through infrastructure as code, reliable pipelines, and strong observability. I specialize in cloud migrations, Kubernetes platforms, and automating complex workflows.</p>
+
+          <div class="cta-group">
+            <button class="primary" id="contactMe">Contact Me</button>
+            <button class="ghost" id="viewProjects">View Projects</button>
+            <div style="margin-left:auto" class="muted">Based in Bengaluru · IST</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <b>7 yrs</b>
+            <span>Experience</span>
+          </div>
+          <div class="stat">
+            <b>100+</b>
+            <span>Pipelines</span>
+          </div>
+          <div class="stat">
+            <b>20+</b>
+            <span>Infra Projects</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="card reveal" id="skillsCard" aria-labelledby="skillsTitle">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="skillsTitle" style="margin:0">Core Skills</h3>
+          <div class="muted">Strength across cloud, automation and platform engineering</div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill">
+            <h4>CI/CD & Automation</h4>
+            <div class="muted">Jenkins, GitLab CI, GitHub Actions, Spinnaker</div>
+            <div class="bar-wrap"><div class="bar" data-width="95%"></div></div>
+          </div>
+          <div class="skill">
+            <h4>Cloud & Infra</h4>
+            <div class="muted">AWS, GCP, Terraform, CloudFormation</div>
+            <div class="bar-wrap"><div class="bar" data-width="90%"></div></div>
+          </div>
+          <div class="skill">
+            <h4>Containers & Orchestration</h4>
+            <div class="muted">Docker, Kubernetes, Helm</div>
+            <div class="bar-wrap"><div class="bar" data-width="92%"></div></div>
+          </div>
+          <div class="skill">
+            <h4>Observability</h4>
+            <div class="muted">Prometheus, Grafana, ELK, Datadog</div>
+            <div class="bar-wrap"><div class="bar" data-width="86%"></div></div>
+          </div>
+        </div>
+[I
+        <div style="margin-top:12px; color:var(--muted); font-size:13px">Also experienced with IaC patterns, security automation, and cost optimization across cloud platforms.</div>
+      </section>
+
+      <section class="card reveal" id="timelineCard" aria-labelledby="timelineTitle">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="timelineTitle" style="margin:0">Career Timeline</h3>
+          <div class="muted">7 years — progress and impact</div>
+        </div>
+
+        <div class="timeline" aria-hidden="false">
+          <div class="timeline-item">
+            <div style="display:flex;justify-content:space-between">
+              <span class="years">2019</span>
+              <span class="muted">Entry</span>
+            </div>
+            <h5>Junior DevOps Engineer</h5>
+            <div class="muted">Implemented CI pipelines and containerized multiple services. Introduced monitoring baseline.</div>
+          </div>
+
+          <div class="timeline-item">
+            <div style="display:flex;justify-content:space-between">
+              <span class="years">2020</span>
+              <span class="muted">Mid</span>
+            </div>
+            <h5>DevOps Engineer</h5>
+            <div class="muted">Led automation of infra provisioning using Terraform and migrated critical services to AWS.</div>
+          </div>
+
+          <div class="timeline-item">
+            <div style="display:flex;justify-content:space-between">
+              <span class="years">2021</span>
+              <span class="muted">Growth</span>
+            </div>
+            <h5>Platform Engineer</h5>
+            <div class="muted">Built Kubernetes platform and standardized Helm charts for multi-team adoption.</div>
+          </div>
+
+          <div class="timeline-item">
+            <div style="display:flex;justify-content:space-between">
+              <span class="years">2022</span>
+              <span class="muted">Lead</span>
+            </div>
+            <h5>Senior DevOps Engineer</h5>
+            <div class="muted">Architected CI/CD for microservices and reduced deployment times by 70% through pipeline optimization.</div>
+          </div>
+
+          <div class="timeline-item">
+            <div style="display:flex;justify-content:space-between">
+              <span class="years">2023–Now</span>
+              <span class="muted">Senior</span>
+            </div>
+            <h5>DevOps & Cloud Lead</h5>
+            <div class="muted">Driving cloud cost optimization, observability frameworks and cross-team automation strategies.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal" id="projectsSection" aria-labelledby="projectsTitle">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <h3 id="projectsTitle" style="margin:0">Selected Projects</h3>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="muted">Filter:</div>
+            <select id="projectFilter" style="background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px">
+              <option value="all">All</option>
+              <option value="ci">CI/CD</option>
+              <option value="cloud">Cloud</option>
+              <option value="monitoring">Observability</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <div class="project" data-tags="ci,cloud" data-title="Kubernetes Platform & GitOps">
+            <div class="meta">
+              <div>
+                <h4 style="margin:0">Kubernetes Platform & GitOps</h4>
+                <div class="muted">Platform engineering, GitOps (ArgoCD), multi-cluster</div>
+              </div>
+              <div class="pill">Kubernetes</div>
+            </div>
+            <div class="muted">Built a production-grade k8s platform with GitOps workflows enabling safe deployments across clusters and teams.</div>
+            <div style="display:flex;gap:8px">
+              <button class="ghost small viewProject">View</button>
+              <button class="ghost small" onclick="alert('Demo: Opened live demo details')">Demo</button>
+            </div>
+          </div>
+
+          <div class="project" data-tags="ci" data-title="CI Pipeline Standardization">
+            <div class="meta">
+              <div>
+                <h4 style="margin:0">CI Pipeline Standardization</h4>
+                <div class="muted">Jenkins, GitHub Actions, pipeline templates</div>
+              </div>
+              <div class="pill">CI/CD</div>
+            </div>
+            <div class="muted">Standardized pipelines and templates across 30+ repositories, reducing onboarding time by 50%.</div>
+            <div style="display:flex;gap:8px">
+              <button class="ghost small viewProject">View</button>
+              <button class="ghost small" onclick="alert('Pipeline status: Healthy')">Status</button>
+            </div>
+          </div>
+
+          <div class="project" data-tags="cloud" data-title="Cloud Migration & Infra as Code">
+            <div class="meta">
+              <div>
+                <h4 style="margin:0">Cloud Migration & IaC</h4>
+                <div class="muted">AWS, Terraform, cost optimization</div>
+              </div>
+              <div class="pill">Cloud</div>
+            </div>
+            <div class="muted">Led migration of legacy services to AWS with Terraform and automated deployments, achieving 30% cost savings.</div>
+            <div style="display:flex;gap:8px">
+              <button class="ghost small viewProject">View</button>
+              <button class="ghost small" onclick="alert('Cost dashboard opened')">Analyze</button>
+            </div>
+          </div>
+
+          <div class="project" data-tags="monitoring" data-title="Observability Stack">
+            <div class="meta">
+              <div>
+                <h4 style="margin:0">Observability Stack</h4>
+                <div class="muted">Prometheus, Grafana, ELK</div>
+              </div>
+              <div class="pill">Monitoring</div>
+            </div>
+            <div class="muted">Implemented end-to-end observability with dashboards and alerting, reducing mean-time-to-detect by 60%.</div>
+            <div style="display:flex;gap:8px">
+              <button class="ghost small viewProject">View</button>
+              <button class="ghost small" onclick="alert('Opened Grafana dashboard')">Dashboards</button>
+            </div>
+          </div>
+
+          <div class="project" data-tags="ci,monitoring" data-title="Release Orchestration">
+            <div class="meta">
+              <div>
+                <h4 style="margin:0">Release Orchestration</h4>
+                <div class="muted">Canary releases, rollout automation</div>
+              </div>
+              <div class="pill">Release</div>
+            </div>
+            <div class="muted">Designed automated canary and blue-green strategies integrated into pipelines to ensure safer rollouts.</div>
+            <div style="display:flex;gap:8px">
+              <button class="ghost small viewProject">View</button>
+              <button class="ghost small" onclick="alert('Rollout started')">Start</button>
+            </div>
+          </div>
+
+          <div class="project" data-tags="cloud" data-title="Serverless Event Pipelines">
+            <div class="meta">
+              <div>
+                <h4 style="margin:0">Serverless Event Pipelines</h4>
+                <div class="muted">AWS Lambda, SNS, SQS</div>
+              </div>
+              <div class="pill">Serverless</div>
+            </div>
+            <div class="muted">Created scalable event-driven pipelines and integrated observability and retries for robust processing.</div>
+            <div style="display:flex;gap:8px">
+              <button class="ghost small viewProject">View</button>
+              <button class="ghost small" onclick="alert('Sample logs')">Logs</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="card reveal" id="contactCard" aria-labelledby="contactTitle">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="contactTitle" style="margin:0">Get in touch</h3>
+          <div class="muted">I respond within 48 hours</div>
+        </div>
+
+        <form id="contactForm" style="margin-top:12px;display:flex;flex-direction:column;gap:10px" onsubmit="return false;">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required />
+          </div>
+          <textarea id="message" rows="4" placeholder="Message or project details" required></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="primary" id="sendBtn">Send Message</button>
+            <button type="reset" class="ghost" id="resetBtn">Reset</button>
+            <div id="formNote" style="margin-left:auto;color:var(--muted);font-size:13px">Or email me directly: <b style="margin-left:6px">ratna.kumar@example.com</b></div>
+          </div>
+        </form>
+      </section>
+
+      <div class="footer reveal">© <span id="year"></span> Ratna Kumar — DevOps Engineer · Built with care.</div>
+    </main>
+  </div>
+
+  <!-- Modal template -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;gap:12px">
+        <h3 id="modalTitle" style="margin:0">Project</h3>
+        <button class="modal-close" id="modalClose">Close</button>
+      </div>
+      <div id="modalBody" style="margin-top:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    (function(){
+      // Utilities
+      const q = sel => document.querySelector(sel);
+      const qa = sel => Array.from(document.querySelectorAll(sel));
+      const emailText = q('#emailText').textContent.trim();
+      const copyBtn = q('#copyEmail');
+      const downloadBtn = q('#downloadResume');
+      const projectsGrid = q('#projectsGrid');
+      const projectFilter = q('#projectFilter');
+      const viewProjectsBtn = q('#viewProjects');
+      const contactBtn = q('#contactMe');
+      const modal = q('#modal');
+      const modalTitle = q('#modalTitle');
+      const modalBody = q('#modalBody');
+      const modalClose = q('#modalClose');
+      const yearSpan = q('#year');
+
+      // set year
+      yearSpan.textContent = new Date().getFullYear();
+
+      // reveal animations
+      setTimeout(()=>qa('.reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('in'), i*120)), 200);
+
+      // animate skill bars on viewport
+      function animateBars(){
+        qa('.bar').forEach(b=>{
+          const w = b.getAttribute('data-width') || '80%';
+          b.style.width = w;
+        });
+      }
+      // call once
+      animateBars();
+
+      // copy email
+      copyBtn.addEventListener('click', async ()=>{
+        try{
+          await navigator.clipboard.writeText(emailText);
+          copyBtn.textContent = 'Copied';
+          setTimeout(()=>copyBtn.textContent = 'Copy', 1800);
+        }catch(e){
+          copyBtn.textContent = 'Fallback copy';
+          setTimeout(()=>copyBtn.textContent = 'Copy', 1800);
+        }
+      });
+
+      // Open modal for project view
+      function openProject(title, el){
+        modalTitle.textContent = title;
+        // build dynamic body content
+        const desc = el.querySelector('.muted').textContent;
+        const tags = el.getAttribute('data-tags');
+        const meta = el.querySelector('.meta').innerHTML;
+        modalBody.innerHTML = `
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+            <div style="max-width:70%"><p style="margin:0 0 8px">${desc}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${tags.split(',').map(t=>`<div style="background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px">${t.toUpperCase()}</div>`).join('')}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="muted">Delivered</div>
+              <b>Q3 2023</b>
+              <div style="margin-top:10px"><button class="primary" id="modalAction">Request Details</button></div>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0" />
+          <div style="color:var(--muted);font-size:13px">Detailed notes and artifacts are shared on request. I can provide architecture diagrams, pipeline YAMLs and runbooks.</div>
+        `;
+        // attach action
+        setTimeout(()=>{
+          const modalAction = q('#modalAction');
+          if(modalAction) modalAction.addEventListener('click', ()=>{
+            modal.classList.remove('show');
+            alert('Thanks — I will send detailed artifacts to your email.');
+          });
+        },50);
+        modal.classList.add('show');
+      }
+
+      qa('.project .viewProject').forEach((btn)=>{
+        btn.addEventListener('click', function(e){
+          const pr = e.target.closest('.project');
+          const title = pr.getAttribute('data-title') || pr.querySelector('h4').textContent;
+          openProject(title, pr);
+        });
+      });
+
+      modalClose.addEventListener('click', ()=>modal.classList.remove('show'));
+      modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('show') });
+
+      // filter projects
+      projectFilter.addEventListener('change', (e)=>{
+        const val = e.target.value;
+        qa('.project').forEach(p=>{
+          if(val === 'all') p.style.display = '';
+          else {
+            const tags = p.getAttribute('data-tags') || '';
+            p.style.display = tags.includes(val) ? '' : 'none';
+          }
+        });
+      });
+
+      // scroll to projects
+      viewProjectsBtn.addEventListener('click', ()=>{ q('#projectsSection').scrollIntoView({behavior:'smooth'}); q('#projectFilter').focus(); });
+
+      // Contact form
+      q('#sendBtn').addEventListener('click', async ()=>{
+        const name = q('#name').value.trim();
+        const email = q('#email').value.trim();
+        const msg = q('#message').value.trim();
+        if(!name || !email || !msg){ alert('Please fill all fields.'); return; }
+        // simple simulation of sending
+        q('#sendBtn').textContent = 'Sending...'; q('#sendBtn').disabled = true;
+        setTimeout(()=>{
+          q('#sendBtn').textContent = 'Sent ✓';
+          q('#sendBtn').style.background = 'linear-gradient(90deg,var(--success), #34d399)';
+          setTimeout(()=>{ q('#sendBtn').textContent = 'Send Message'; q('#sendBtn').disabled=false; q('#sendBtn').style.background=''; q('#contactForm').reset(); }, 1400);
+          alert('Thanks '+name+'! I will get back to you shortly.');
+        },1200);
+      });
+
+      // Download resume using jsPDF
+      downloadBtn.addEventListener('click', async ()=>{
+        // build PDF
+        try{
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({unit:'pt', format:'a4'});
+          const left = 40;
+          const top = 48;
+          doc.setFontSize(18); doc.setFont('helvetica','bold'); doc.text('Ratna Kumar', left, top);
+          doc.setFontSize(11); doc.setFont('helvetica','normal'); doc.text('Senior DevOps Engineer — 7 years', left, top+20);
+          doc.setFontSize(10); doc.text('Email: ratna.kumar@example.com', left, top+40);
+          doc.setFontSize(12); doc.setFont('helvetica','bold'); doc.text('Summary', left, top+72);
+          doc.setFontSize(10); doc.setFont('helvetica','normal');
+          const summary = 'DevOps engineer experienced in CI/CD, Kubernetes, Cloud (AWS/GCP), Terraform and observability. Skilled in building platforms, automating pipelines and migrating workloads securely to cloud.';
+          doc.text(doc.splitTextToSize(summary, 500), left, top+90);
+
+          doc.setFontSize(12); doc.setFont('helvetica','bold'); doc.text('Skills', left, top+150);
+          doc.setFontSize(10); doc.text('CI/CD · Kubernetes · Terraform · AWS · Docker · Prometheus · Grafana · Jenkins', left, top+170);
+
+          doc.setFontSize(12); doc.setFont('helvetica','bold'); doc.text('Experience Highlights', left, top+200);
+          const lines = [
+            '- Built and maintained Kubernetes platform with GitOps for multi-cluster deployments.',
+            '- Implemented standardized CI/CD pipelines across 30+ services.',
+            '- Led cloud migration projects with IaC using Terraform and reduced costs by 30%.',
+            '- Architected observability stack improving MTTR by 60%.'
+          ];
+          doc.setFontSize(10); doc.text(doc.splitTextToSize(lines.join('\\n'), 500), left, top+220);
+
+          doc.save('Ratna_Kumar_Resume.pdf');
+        }catch(err){
+          // fallback: download text resume
+          const text = `Ratna Kumar — Senior DevOps Engineer\nEmail: ratna.kumar@example.com\n\nSummary:\nDevOps engineer experienced in CI/CD, Kubernetes, Cloud (AWS/GCP), Terraform and observability.\n\nSkills:\nCI/CD, Kubernetes, Terraform, AWS, Docker, Prometheus, Grafana, Jenkins\n\nExperience: 7 years\n`;
+          const blob = new Blob([text], {type:'text/plain'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'Ratna_Kumar_Resume.txt'; document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(url);
+        }
+      });
+
+      // external links (placeholder)
+      q('#githubLink').addEventListener('click', (e)=>{ e.preventDefault(); window.open('https://github.com/ratnakumar','_blank') });
+      q('#linkedinLink').addEventListener('click', (e)=>{ e.preventDefault(); window.open('https://www.linkedin.com/in/ratna-kumar','_blank') });
+
+      // keyboard accessibility: close modal with Esc
+      window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') modal.classList.remove('show') });
+
+      // small responsive tweaks: ensure sidebar sticky doesn't overflow on mobile
+      function adjustSidebar(){
+        if(window.innerWidth < 980){
+          document.querySelector('.sidebar').style.position = 'relative';
+        } else {
+          document.querySelector('.sidebar').style.position = 'sticky';
+        }
+      }
+      adjustSidebar();
+      window.addEventListener('resize', adjustSidebar);
+
+    })();
+  </script>
+</body>
+</html>
